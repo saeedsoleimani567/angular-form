@@ -29,6 +29,8 @@ try to make clear commits for each requirement and avoid submitting all of the s
   | school name    | ...                                                      | false    |
   | favorite books | user should be able to add books as many as he/she wants | false    |
 
+> use reactive-form approach for this form
+
 - user should be able to see students list and be able to edit or remove them
 
 ### Instructor
@@ -42,9 +44,12 @@ try to make clear commits for each requirement and avoid submitting all of the s
 | age        | must be greater than 20 lower than 60 | true     |
 | city       | the city instructor lives in          | false    |
 
+> use template-driven approach for this form
+
+
 - user should be able to see instructors list but there's no need to edit or remove them.
 
-### Course
+### Course(requires Angular Services if using Angular Router)
 
 user should be able to create courses based on the following table
 |field|description|required|
@@ -57,7 +62,6 @@ user should be able to create courses based on the following table
 
 ---
 
-**if you're not familiar with services, manage your states at the top most level component and keep it sync with child components by using data binding**
 
 **there's no need to API calls and the data should be only client side**
 
