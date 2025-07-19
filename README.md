@@ -1,59 +1,70 @@
 # AngularBase
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.5.
+this project is for evaluating your basic knowledge of angular concepts. fork this project and make the requirements listed below done.
 
-## Development server
+[TOC]
 
-To start a local development server, run:
+## Project Setup
 
-```bash
-ng serve
-```
+1. fork this project
+1. clone the project into you own machine
+1. run `npm install`
+1. run `npm start`
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+try to make clear commits for each requirement and avoid submitting all of the stuff in a single commit. after that push your changes to the forked project.
 
-## Code scaffolding
+## Requirements
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Student
 
-```bash
-ng generate component component-name
-```
+- user should be able to create a new student via the provided form
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+  the student fields are :
 
-```bash
-ng generate --help
-```
+  | field          | description                                              | required |
+  | -------------- | -------------------------------------------------------- | -------- |
+  | first name     | should be at least 3 characters                          | true     |
+  | last name      | should be at least 3 characters                          | true     |
+  | age            | must be greater than 6 lower than 90                     | true     |
+  | school name    | ...                                                      | false    |
+  | favorite books | user should be able to add books as many as he/she wants | false    |
 
-## Building
+- user should be able to see students list and be able to edit or remove them
 
-To build the project run:
+### Instructor
 
-```bash
-ng build
-```
+- user should be able to create an instructor according to following table
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| field      | description                           | required |
+| ---------- | ------------------------------------- | -------- |
+| first name | should be at least 3 characters       | true     |
+| last name  | should be at least 3 characters       | true     |
+| age        | must be greater than 20 lower than 60 | true     |
+| city       | the city instructor lives in          | false    |
 
-## Running unit tests
+- user should be able to see instructors list but there's no need to edit or remove them.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Course
 
-```bash
-ng test
-```
+user should be able to create courses based on the following table
+|field|description|required|
+|---|---|---|
+|instructor|must be selected from the created instructors|true|
+|students|a list of created students|true|
+|start date|...|true|
+|end date|...|true|
+|description|...|false
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+**if you're not familiar with services, manage your states at the top most level component and keep it sync with child components by using data binding**
 
-```bash
-ng e2e
-```
+**there's no need to API calls and the data should be only client side**
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Optional Requirement
 
-## Additional Resources
+- store user data inside the **Local Storage** so after page refresh the data are not gone.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## UI Design
+
+there's no restriction for UI and it's totally up to you to decide how the app looks. you can use Angular Material, tailwind or even pure HTML without any styles.
