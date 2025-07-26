@@ -1,0 +1,114 @@
+<div class="student">
+  <form [formGroup]="form">
+    <div class="form">
+      <mat-form-field>
+        <mat-label>نام</mat-label>
+        <input minlength="3" formControlName="firstName" matInput>
+        <mat-error *ngIf="form.get('firstName')?.hasError('required') && !form.get('firstName')?.value">نام ضروری است</mat-error>
+        <mat-error *ngIf="form.get('firstName')?.hasError('minlength') && form.get('firstName')?.value">نام حداقل باید 3 کاراکتر باشد</mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field>
+        <mat-label>نام خانوادگی</mat-label>
+        <input minlength="3" formControlName="lastName" matInput>
+        <mat-error *ngIf="form.get('lastName')?.hasError('required') && !form.get('lastName')?.value">نام خانوادگی ضروری است</mat-error>
+        <mat-error *ngIf="form.get('lastName')?.hasError('minlength') && form.get('lastName')?.value">نام خانوادگی حداقل باید 3 کاراکتر باشد</mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field>
+        <mat-label>سن</mat-label>
+        <input type="number" formControlName="age" matInput>
+         <mat-error *ngIf="form.get('age')?.hasError('required') && !form.get('age')?.value">سن ضروری است</mat-error>
+      <mat-error *ngIf="form.get('age')?.hasError('min') && form.get('age')?.value">حداقل سن 6 سال میباشد</mat-error>
+         <mat-error *ngIf="form.get('age')?.hasError('max') && form.get('age')?.value">حداکثر سن 90 سال میباشد</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>نام مدرسه</mat-label>
+        <input formControlName="schoolName" matInput>
+      </mat-form-field>
+
+      <div class="book" formArrayName="books">
+        <ng-content *ngFor="let item of getBooks.controls; let i = index">
+          <mat-form-field>
+            <mat-label>کتاب {{i + 1}}</mat-label>
+            <input matInput [formControlName]="i">
+            <button (click)="removeBook(i)" style="margin: 0px" type="button" matTooltip="حذف تلفن" mat-icon-button matSuffix color="warn">
+              <mat-icon class="closeIcon">close</mat-icon>
+            </button>
+          </mat-form-field>
+        </ng-content>
+        <button type="button" class="add-phone" (click)="addBook()">
+          <mat-icon class="i" aria-hidden="false" aria-label="Example home icon" fontIcon="add"></mat-icon>
+          <mat-icon class="i" aria-hidden="false" aria-label="Example home icon" fontIcon="menu_book"></mat-icon>
+        </button>
+      </div>
+
+    </div>
+    <div class="btns">
+      <button [disabled]="form.invalid || editMode" class="submit" type="submit" (click)="onAddClick()"
+        matButton="filled">ثبت</button>
+      <button [disabled]="editIndex == null || !(form.dirty)" class="edit" matButton="filled"
+        (click)="onEditClick()">ویراش</button>
+      <button [disabled]="!selection.selected.length" class="delete" matButton="filled"
+        (click)="onDeleteClick()">حذف</button>
+      <button class="new" matButton="filled" (click)="onNewClick()">جدید</button>
+    </div>
+  </form>
+
+  <div class="table">
+    <button [disabled]="!selection.selected.length" (click)="onEditBtn()" class="editBtn" matIconButton
+      aria-label="Example icon button with a vertical three dot icon">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+      <!--- Note that these columns can be defined in any order.
+        The actual rendered columns are set as a property on the row definition" -->
+
+      <!-- Checkbox Column -->
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef>
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <mat-checkbox (click)="$event.stopPropagation()" (change)="selectRow(row, $event)"
+            [checked]="selection.isSelected(row)" [aria-label]="checkboxLabel(row)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="first-name">
+        <th mat-header-cell *matHeaderCellDef> نام </th>
+        <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
+      </ng-container>
+
+      <!-- Weight Column -->
+      <ng-container matColumnDef="last-name">
+        <th mat-header-cell *matHeaderCellDef> نام خانوادگی </th>
+        <td mat-cell *matCellDef="let element;"> {{element.lastName}} </td>
+      </ng-container>
+
+      <!-- Symbol Column -->
+      <ng-container matColumnDef="age">
+        <th mat-header-cell *matHeaderCellDef> سن </th>
+        <td mat-cell *matCellDef="let element"> {{element.age }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="school-name">
+        <th mat-header-cell *matHeaderCellDef> نام مدرسه </th>
+        <td mat-cell *matCellDef="let element"> {{element.schoolName}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="favorite-book">
+        <th mat-header-cell *matHeaderCellDef> کتاب مورد علاقه </th>
+        <td mat-cell *matCellDef="let element">{{ element.books.join(', ') }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

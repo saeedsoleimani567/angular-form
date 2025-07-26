@@ -1,1 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
+html, body { height: 100%; }
+body { margin: 0; font-family: 'Vazir', "Helvetica Neue", sans-serif; }
+
+@font-face {
+  font-family: vazir;
+  src: url(./assets/fonts/vazir-font-v16.1.0/Vazir.woff);
+}
+
+body,
+mat-typography,
+mat-button,
+mat-form-field,
+mat-input-element,
+mat-header-cell,
+mat-cell,
+mat-label,
+mat-label,
+label,
+mat-checkbox,
+td,
+th,
+mat-error {
+  font-family: vazir !important;
+}
+
+button {
+   font-family: vazir !important;
+}

@@ -1,0 +1,100 @@
+.student {
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  align-items: start;
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  padding-top: 20px;
+  justify-content: center;
+}
+
+table {
+  padding-top: 50px;
+}
+
+.submit {
+  background-color: green !important;
+}
+
+.submit:disabled {
+  background-color: rgb(181, 179, 179) !important;
+}
+
+.edit {
+  background-color: #FFB81C !important;
+}
+
+.edit:disabled {
+  background-color:  rgb(181, 179, 179) !important;
+}
+
+.delete {
+  background-color: rgb(154, 17, 17) !important;
+}
+
+.delete:disabled {
+  background-color:  rgb(181, 179, 179) !important;
+}
+
+
+th {
+  font-family: 'Vazir';
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.table {
+  padding: 0 50px;
+  position: relative;
+}
+
+.editBtn {
+  position: absolute;
+  top: 55px;
+  left: 60px;
+}
+
+button {
+  font-size: 13px;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  height: max-content;
+
+}
+
+.add-phone {
+  background-color: white;
+  border: 2px solid #dddddd;
+  padding: 5px 7px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.add-phone:hover {
+  background-color: rgb(231, 230, 230);
+}
+
+.i {
+  font-size: 20px;
+}
+
