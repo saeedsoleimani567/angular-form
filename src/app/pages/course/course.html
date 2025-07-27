@@ -1,0 +1,94 @@
+<div class="course">
+  <form [formGroup]="form">
+    <div class="form">
+      <mat-form-field>
+        <mat-label>مربی</mat-label>
+        <mat-select formControlName="instructor">
+          @for (instructor of instructors; track instructor) {
+          <mat-option [value]="instructor.viewValue">{{instructor.viewValue}}</mat-option>
+          }
+        </mat-select>
+                <mat-error *ngIf="form.get('instructor')?.hasError('required')">انتخاب مربی الزامی است</mat-error>
+      </mat-form-field>
+
+      <mat-form-field >
+        <mat-label>دانش آموزان</mat-label>
+        <mat-select formControlName="students" multiple>
+          @for (student of students; track student) {
+          <mat-option [value]="student">{{student}}</mat-option>
+          }
+        </mat-select>
+         <mat-error *ngIf="form.get('students')?.hasError('required')">انتخاب دانش آموز الزامی است</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>تاریخ شروع</mat-label>
+        <input formControlName="startDate" matInput [matDatepicker]="picker">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+         <mat-error *ngIf="form.get('startDate')?.hasError('required')">انتخاب تاریخ شروع الزامی است</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>تاریخ پایان</mat-label>
+        <input formControlName="endDate" matInput [matDatepicker]="picker1">
+        <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+         <mat-error *ngIf="form.get('endDate')?.hasError('required')">انتخاب تاریخ پایان الزامی است</mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field class="example-full-width">
+        <mat-label>توضیحات</mat-label>
+        <textarea rows="1" formControlName="description" matInput placeholder="توضیحات..."></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="btns">
+      <button [disabled]="form.invalid" (click)="onAddClick()" class="submit" matButton="filled">ثبت</button>
+      <button (click)="onNewClick()" type="button" matButton="filled">جدید</button>
+    </div>
+  </form>
+
+  <div class="table">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+      <!--- Note that these columns can be defined in any order.
+        The actual rendered columns are set as a property on the row definition" -->
+
+      <!-- Checkbox Column -->
+
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="instructor">
+        <th mat-header-cell *matHeaderCellDef> مربی </th>
+        <td mat-cell *matCellDef="let element"> {{element.instructor}} </td>
+      </ng-container>
+
+      <!-- Weight Column -->
+      <ng-container matColumnDef="students">
+        <th mat-header-cell *matHeaderCellDef> دانش آموزان </th>
+        <td mat-cell *matCellDef="let element;"> {{element.students.join(', ')}} </td>
+      </ng-container>
+
+      <!-- Symbol Column -->
+      <ng-container matColumnDef="start-date">
+        <th mat-header-cell *matHeaderCellDef> تاریخ شروع </th>
+        <td mat-cell *matCellDef="let element"> {{element.startDate }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="end-date">
+        <th mat-header-cell *matHeaderCellDef>تاریخ پایان</th>
+        <td mat-cell *matCellDef="let element"> {{element.endDate}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>توضیحات</th>
+        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

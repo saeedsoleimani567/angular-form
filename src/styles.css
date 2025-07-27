@@ -20,7 +20,9 @@ label,
 mat-checkbox,
 td,
 th,
-mat-error {
+mat-error,
+mat-option,
+mat-select {
   font-family: vazir !important;
 }
 
