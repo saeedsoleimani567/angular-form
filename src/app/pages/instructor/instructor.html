@@ -1,0 +1,74 @@
+<div class="instructor">
+  <form #myForm="ngForm">
+    <div class="form">
+      <mat-form-field>
+        <mat-label>نام</mat-label>
+        <input minlength="3" name="firstName" required ngModel #firstName="ngModel" matInput>
+        <mat-error *ngIf="firstName.hasError('required') && !firstName.value && (firstName.dirty || firstName.touched)">نام ضروری است</mat-error>
+        <mat-error *ngIf="firstName.hasError('minlength') && firstName.value && (firstName.dirty || firstName.touched)">نام حداقل باید 3 کاراکتر باشد</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>نام خانوادگی</mat-label>
+        <input required minlength="3" name="lastName" ngModel #lastName="ngModel" matInput>
+        <mat-error *ngIf="lastName.hasError('required') && !lastName.dirty && (lastName.dirty || lastName.touched) ">نام ضروری است</mat-error>
+        <mat-error *ngIf="lastName.hasError('minlength') && lastName.value && (lastName.dirty || lastName.touched)">نام حداقل باید 3 کاراکتر باشد</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>سن</mat-label>
+        <input required min="20" max="60" name="age" ngModel #age="ngModel" type="number" matInput>
+        <mat-error *ngIf="age.hasError('required') && !age.value && (age.dirty || age.touched)">سن ضروری است</mat-error>
+        <mat-error *ngIf="age.hasError('min') && age.value && (age.dirty || age.touched)">حداقل سن 20 سال می باشد</mat-error>
+        <mat-error *ngIf="age.hasError('max') && age.value && (age.dirty || age.touched)">حداکثر سن 60 سال می باشد</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>شهر</mat-label>
+        <input name="city" ngModel city="ngModel" matInput>
+      </mat-form-field>
+    </div>
+
+    <div class="btns">
+      <button (click)="onAddClick(myForm)" [disabled]="!myForm.form.valid" class="submit" type="submit" matButton="filled">ثبت</button>
+      <button (click)="onNewClick(myForm)" type="button" matButton="filled">جدید</button>
+    </div>
+  </form>
+
+   <div class="table">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+      <!--- Note that these columns can be defined in any order.
+        The actual rendered columns are set as a property on the row definition" -->
+
+      <!-- Checkbox Column -->
+
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="first-name">
+        <th mat-header-cell *matHeaderCellDef> نام </th>
+        <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
+      </ng-container>
+
+      <!-- Weight Column -->
+      <ng-container matColumnDef="last-name">
+        <th mat-header-cell *matHeaderCellDef> نام خانوادگی </th>
+        <td mat-cell *matCellDef="let element;"> {{element.lastName}} </td>
+      </ng-container>
+
+      <!-- Symbol Column -->
+      <ng-container matColumnDef="age">
+        <th mat-header-cell *matHeaderCellDef> سن </th>
+        <td mat-cell *matCellDef="let element"> {{element.age }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="city">
+        <th mat-header-cell *matHeaderCellDef>شهر</th>
+        <td mat-cell *matCellDef="let element"> {{element.city}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>
