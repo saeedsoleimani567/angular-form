@@ -12,5 +12,15 @@ export const routes: Routes = [
     path: 'student',
     loadComponent: () => import('./pages/student/student'),
     providers: [],
+  },
+  {
+    path: 'instructor',
+    loadComponent: () => import('./pages/instructor/instructor'),
+    providers: [],
+  },
+  {
+    path: 'course',
+    loadComponent: () => import('./pages/course/course'),
+    providers: [],
   }
 ];

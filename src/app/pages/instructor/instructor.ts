@@ -16,7 +16,6 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 })
 export default class Instructor {
   displayedColumns: string[] = ['first-name', 'last-name', 'age', 'city'];
-  selection = new SelectionModel<any>(true, []);
   dataSource = new MatTableDataSource<any>([]);
 
   onAddClick(form: NgForm) {

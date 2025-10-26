@@ -58,21 +58,15 @@ export default class Student {
       id: this.generateRandomId(),
       ...this.form.value,
     }
-    console.log(this.form);
 
     this.dataSource.data.push({ ...newItem })
     this.dataSource.data = this.dataSource.data;
-    console.log(this.dataSource);
-    console.log(this.getBooks);
 
     const bookArray = (this.form.get('books') as FormArray)
-    for(let i = 0; bookArray.length > i ; i++){
+    for(let i = 1; bookArray.length >= i ; i++){
       bookArray.removeAt(i)
       console.log(bookArray.length);
-
     }
-
-
     this.form.reset()
     this.editMode = false
   }
